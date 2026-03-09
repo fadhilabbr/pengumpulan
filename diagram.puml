@@ -1,0 +1,77 @@
+@startuml
+' kelas abstrak kendaraan
+abstract class Kendaraan {
+    # int roda
+    + Kendaraan(int)
+    + abstract void bergerak()
+    + abstract void berhenti()
+    + int getRoda()
+    + void setRoda(int)
+}
+
+class Mobil {
+    + Mobil(int)
+    + void bergerak()
+    + void berhenti()
+}
+
+class Motor {
+    + Motor(int)
+    + void bergerak()
+    + void berhenti()
+}
+
+Kendaraan <|-- Mobil
+Kendaraan <|-- Motor
+
+' kelas pembayaran
+abstract class Payment {
+    # float amount
+    + Payment(float)
+    + abstract boolean authorized()
+    + float getAmount()
+    + void setAmount(float)
+}
+
+class Cash {
+    - float cashTendered
+    + Cash(float, float)
+    + boolean authorized()
+    + float getCashTendered()
+    + void setCashTendered(float)
+}
+
+class Credit {
+    - String creditNumber
+    + Credit(float, String)
+    + boolean authorized()
+    + String getCreditNumber()
+    + void setCreditNumber(String)
+}
+
+class Check {
+    - String nama
+    - String bankId
+    + Check(float, String, String)
+    + boolean authorized()
+}
+
+Payment <|-- Cash
+Payment <|-- Credit
+Payment <|-- Check
+
+' kelas utama/menu
+class CuciMobil {
+    - Mobil mobil
+    - Motor motor
+    + CuciMobil(Mobil, Motor)
+    + int biayaCuci(Kendaraan)
+    + static void main(String[])
+}
+
+CuciMobil --> Mobil
+CuciMobil --> Motor
+CuciMobil ..> Kendaraan : uses
+CuciMobil ..> Payment : uses
+
+@enduml
